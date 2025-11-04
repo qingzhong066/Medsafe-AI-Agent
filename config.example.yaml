@@ -1,0 +1,124 @@
+# ============================================================
+# 药物相互作用检查器 - 配置文件示例
+# 复制此文件为 config.yaml 并修改其中的参数
+# ============================================================
+
+# Agent 核心配置
+agent:
+  # 是否启用反思机制（重要：用于补充缺失的药物信息）
+  enable_reflection: true
+
+  # 是否显示调试信息
+  debug: true
+
+  # 反思模块最大扩展查询数
+  max_reflection_queries: 3
+
+
+# OpenAI 配置（用于规划、反思和答案生成）
+openai:
+  # API Key（可以从环境变量读取）
+  # 格式: ${ENV_VAR_NAME} 或直接填写 "sk-xxxxx"
+  api_key: ${OPENAI_API_KEY}
+
+  # 模型配置 - 多模型策略
+  # 规划模型：快速、便宜（用于识别药物和制定搜索计划）
+  planning_model: "gpt-4o"
+  planning_temperature: 0.2
+
+  # 反思模型：分析信息缺口
+  reflection_model: "gpt-4o"
+  reflection_temperature: 0.3
+
+  # 答案生成模型：深度推理（o1-mini 会显示推理过程）
+  # 可选: "o1-mini" (推荐), "o1-preview" (更强但贵), "gpt-4o" (无推理过程)
+  answer_model: "o1-mini"
+  answer_temperature: 1.0  # o1 系列会自动忽略此参数
+
+  # 是否显示思考过程（仅 o1 系列支持）
+  show_reasoning: true
+
+  # 是否显示 Token 使用量
+  show_usage: false
+
+
+# 工具配置
+tools:
+  # 本地药物数据库搜索配置
+  local_search:
+    enabled: true
+    show_references: true    # 医疗场景必须显示引用来源
+
+  # 网络搜索配置
+  web_search:
+    enabled: true
+    show_results: false
+    measure_time: false
+
+
+# 向量数据库（Milvus）配置
+milvus:
+  host: "localhost"
+  port: "19530"
+  collection: "medicine_docs"
+
+
+# 业务配置 - 药物相互作用检查器
+business:
+  # 基础信息
+  product_name: "药物相互作用智能检查器"
+  brand_name: "MedSafe"
+  scenario: "药物安全助手"
+
+  # 本地知识库范围描述
+  local_knowledge_scope: "FDA-approved drug database and drug interaction data"
+
+  # 免责声明
+  disclaimer: |
+    ⚠️ 重要提示：
+    1. 本系统仅供医疗专业人员参考，不能替代医生的专业判断
+    2. 用药决策请咨询专业医生或药师
+    3. 紧急情况请立即就医
+    4. 系统信息可能存在延迟，请以最新药品说明书为准
+
+  # 高风险药物列表（需要特别提示）
+  high_risk_drugs:
+    - "华法林"
+    - "胰岛素"
+    - "地高辛"
+    - "甲氨蝶呤"
+    - "利妥昔单抗"
+
+
+# 日志配置
+logging:
+  # 日志级别: DEBUG, INFO, WARNING, ERROR
+  level: "INFO"
+
+  # 日志输出格式
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+  # 是否输出到文件（医疗场景建议启用）
+  to_file: true
+
+  # 日志文件路径
+  file_path: "logs/medicine_agent.log"
+
+  # 医疗场景需要记录所有查询以供审计
+  log_queries: true
+  log_results: true
+
+
+# 性能配置
+performance:
+  # 执行超时时间（秒，医疗查询可能更复杂）
+  timeout: 180
+
+  # 并行执行最大线程数
+  max_workers: 4
+
+  # 是否启用缓存（提高常见药物查询速度）
+  enable_cache: true
+
+  # 缓存有效期（秒，药物信息相对稳定）
+  cache_ttl: 3600

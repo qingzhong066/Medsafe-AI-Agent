@@ -1,0 +1,82 @@
+# 药物相互作用检查器 - 配置文件
+
+# Agent 设置
+agent:
+  enable_reflection: true    # 启用反思（重要：用于补充缺失的药物信息）
+  debug: true                # 调试模式
+  max_reflection_queries: 3  # 最大反思查询数
+
+# OpenAI 设置（用于规划、反思和答案生成）
+openai:
+  # 规划模型 - 快速便宜
+  planning_model: "gpt-4o"
+  planning_temperature: 0.2   # 规划需要更确定性（药物安全）
+
+  # 反思模型
+  reflection_model: "gpt-4o"
+  reflection_temperature: 0.3
+
+  # 答案生成模型
+  answer_model: "gpt-4o"  # 使用 GPT-4o（稳定快速）
+  answer_temperature: 1.0
+
+  show_reasoning: false       # GPT-4o 不支持推理过程显示
+  show_usage: false
+
+# 业务配置 - 药物相互作用检查器
+business:
+  # 基础信息
+  product_name: "药物相互作用智能检查器"
+  brand_name: "MedSafe"
+  scenario: "药物安全助手"
+
+  # 本地知识库范围描述
+  local_knowledge_scope: "FDA-approved drug database and drug interaction data"
+
+  # 免责声明
+  disclaimer: |
+    ⚠️ 重要提示：
+    1. 本系统仅供医疗专业人员参考，不能替代医生的专业判断
+    2. 用药决策请咨询专业医生或药师
+    3. 紧急情况请立即就医
+    4. 系统信息可能存在延迟，请以最新药品说明书为准
+
+  # 高风险药物列表（需要特别提示）
+  high_risk_drugs:
+    - "华法林"
+    - "胰岛素"
+    - "地高辛"
+    - "甲氨蝶呤"
+    - "利妥昔单抗"
+
+# 工具配置
+tools:
+  local_search:
+    enabled: true
+    show_references: true    # 医疗场景必须显示引用来源
+
+  web_search:
+    enabled: true
+    show_results: false
+    measure_time: false
+
+# 向量数据库（Milvus）配置
+milvus:
+  host: "localhost"
+  port: "19530"
+  collection: "medicine_docs"
+
+# 日志配置
+logging:
+  level: "INFO"
+  to_file: true
+  file_path: "logs/medicine_agent.log"
+  log_queries: true    # 医疗场景需要记录所有查询以供审计
+  log_results: true
+
+# 性能配置
+performance:
+  timeout: 180              # 医疗查询可能更复杂，延长超时
+  max_workers: 4
+  enable_cache: true        # 启用缓存以提高常见药物查询速度
+  cache_ttl: 3600           # 缓存1小时（药物信息相对稳定）
