@@ -1,4 +1,4 @@
-# Drug Interaction Safety Checker (药物相互作用智能检查器)
+# Drug Interaction Safety Checker 
 
 A RAG-based AI agent system for checking drug interactions and providing medication safety advice.
 
@@ -11,6 +11,19 @@ A RAG-based AI agent system for checking drug interactions and providing medicat
 - 🚀 **FastAPI Backend**: RESTful API with streaming support
 - ⚛️ **React Frontend**: Modern, responsive user interface
 
+
+
+
+## Technologies Used
+
+- **Backend**: FastAPI, Python 3.8+
+- **AI/ML**: OpenAI GPT-4, LangChain, LlamaIndex
+- **Vector DB**: Milvus
+- **Embedding**: BGE-M3 (multilingual)
+- **Frontend**: React, Ant Design
+- **Web Search**: Serper API, BeautifulSoup
+
+- 
 ## Architecture
 
 ```
@@ -139,62 +152,6 @@ Agent/
 └── websearchflow/      # Web search workflow
 ```
 
-## Environment Variables
 
-Create a `.env` file with the following variables:
 
-```env
-OPENAI_API_KEY=your_openai_api_key
-LLAMAPARSE_API_KEY=your_llamaparse_api_key  # Optional, for PDF parsing
-SERPER_API_KEY=your_serper_api_key          # Optional, for web search
-```
 
-**⚠️ IMPORTANT**: Never commit `.env` file to version control!
-
-## Adding Documents to Knowledge Base
-
-### Via API
-
-```bash
-curl -X POST "http://localhost:8000/api/upload" \
-  -F "files=@document.pdf" \
-  -F "reset=false"
-```
-
-### Programmatically
-
-```python
-from database.ingest import ingest_documents
-
-documents = [("filename.txt", "content here")]
-ingest_documents(
-    documents,
-    collection_name="medicine_docs",
-    chunk_size=300
-)
-```
-
-## Technologies Used
-
-- **Backend**: FastAPI, Python 3.8+
-- **AI/ML**: OpenAI GPT-4, LangChain, LlamaIndex
-- **Vector DB**: Milvus
-- **Embedding**: BGE-M3 (multilingual)
-- **Frontend**: React, Ant Design
-- **Web Search**: Serper API, BeautifulSoup
-
-## License
-
-[Add your license here]
-
-## Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
-
-## Disclaimer
-
-This system is for medical professionals' reference only. Always consult with qualified healthcare providers for medication decisions.
-
-## Contact
-
-[Add your contact information or GitHub profile]
